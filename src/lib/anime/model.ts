@@ -1,87 +1,91 @@
 import { z } from "zod";
 
-const statusValues = [
-  "FINISHED",
-  "RELEASING",
-  "NOT_YET_RELEASED",
-  "CANCELLED",
-  "HIATUS",
-  "UNKNOWN",
-] as const;
-
-export const animeStatusSchema = z.preprocess(
+const animeStatusSchema = z.preprocess(
   (value: unknown) => value ?? "UNKNOWN",
-  z.enum(statusValues).catch("UNKNOWN"),
+  z
+    .enum([
+      "FINISHED",
+      "RELEASING",
+      "NOT_YET_RELEASED",
+      "CANCELLED",
+      "HIATUS",
+      "UNKNOWN",
+    ])
+    .catch("UNKNOWN"),
 );
 
-export const animeCardResponseSchema = z.object({
-  id: z.number(),
-  title: z.object({ romaji: z.string().nullish(), english: z.string().nullish() }).nullish(),
-  coverImage: z.object({ large: z.string().nullish() }).nullish(),
-  episodes: z.number().nullish(),
+const animeCardDtoSchema = z.object({
+  id: z.number().int().positive(),
+  title: z
+    .object({
+      romaji: z.string().nullish(),
+      english: z.string().nullish(),
+    })
+    .nullish(),
+  coverImage: z
+    .object({
+      large: z.string().nullish(),
+    })
+    .nullish(),
+  episodes: z.number().int().nonnegative().nullish(),
   status: animeStatusSchema,
-  studios: z.object({ nodes: z.array(z.object({ name: z.string().nullish() }).nullish()).nullish() }).nullish(),
+  studios: z
+    .object({
+      nodes: z
+        .array(z.object({ name: z.string().nullish() }).nullable())
+        .nullish(),
+    })
+    .nullish(),
   genres: z.array(z.string().nullish()).nullish(),
 });
 
-export const animeDetailsResponseSchema = animeCardResponseSchema.extend({
+const animeDetailsDtoSchema = animeCardDtoSchema.extend({
   description: z.string().nullish(),
   bannerImage: z.string().nullish(),
-  trailer: z.object({
-    id: z.string().nullish(),
-    site: z.string().nullish(),
-    thumbnail: z.string().nullish(),
-  }).nullish(),
+  trailer: z
+    .object({
+      id: z.string().nullish(),
+      site: z.string().nullish(),
+      thumbnail: z.string().nullish(),
+    })
+    .nullish(),
 });
 
-export type AnimeStatus = z.infer<typeof animeStatusSchema>;
-export type Anime = {
-  id: number;
-  title: string;
-  imageUrl: string;
-  episodes: number | null;
-  status: AnimeStatus;
-  studio: string | null;
-  genres: string[];
-};
-
-export type AnimeTrailer = {
-  id: string | null;
-  site: string | null;
-  thumbnail: string | null;
-};
-
-export type AnimeDetails = Anime & {
-  description: string | null;
-  bannerImage: string | null;
-  trailer: AnimeTrailer | null;
-};
-
-export function mapAnimeCard(input: unknown): Anime {
-  const card = animeCardResponseSchema.parse(input);
+function transformAnimeCard(dto: z.output<typeof animeCardDtoSchema>) {
   return {
-    id: card.id,
-    title: card.title?.romaji || card.title?.english || "Без названия",
-    imageUrl: card.coverImage?.large || "",
-    episodes: card.episodes ?? null,
-    status: card.status,
-    studio: card.studios?.nodes?.find((studio) => Boolean(studio?.name?.trim()))?.name?.trim() ?? null,
-    genres: (card.genres ?? []).filter((genre): genre is string => Boolean(genre?.trim())),
+    id: dto.id,
+    title: dto.title?.romaji || dto.title?.english || "Без названия",
+    imageUrl: dto.coverImage?.large || "",
+    episodes: dto.episodes ?? null,
+    status: dto.status,
+    studio:
+      dto.studios?.nodes
+        ?.find((studio) => Boolean(studio?.name?.trim()))
+        ?.name?.trim() ?? null,
+    genres: (dto.genres ?? []).filter(
+      (genre): genre is string => Boolean(genre?.trim()),
+    ),
   };
 }
 
-export function mapAnimeDetails(input: unknown): AnimeDetails {
-  const details = animeDetailsResponseSchema.parse(input);
-  return {
-    ...mapAnimeCard(details),
-    description: details.description ?? null,
-    bannerImage: details.bannerImage ?? null,
-    trailer: details.trailer
-      ? {
-          id: details.trailer.id ?? null,
-          site: details.trailer.site ?? null,
-          thumbnail: details.trailer.thumbnail ?? null,
-        }
-      : null,
-  };
-}
+export const animeCardSchema = animeCardDtoSchema.transform(transformAnimeCard);
+export const animeDetailsSchema = animeDetailsDtoSchema.transform((dto) => ({
+  ...transformAnimeCard(dto),
+  description: dto.description ?? null,
+  bannerImage: dto.bannerImage ?? null,
+  trailer: dto.trailer
+    ? {
+        id: dto.trailer.id ?? null,
+        site: dto.trailer.site ?? null,
+        thumbnail: dto.trailer.thumbnail ?? null,
+      }
+    : null,
+}));
+
+export type AnimeStatus = z.output<typeof animeStatusSchema>;
+export type Anime = z.output<typeof animeCardSchema>;
+export type AnimeDetails = z.output<typeof animeDetailsSchema>;
+
+export const parseAnimeCard = (input: unknown): Anime => animeCardSchema.parse(input);
+export const parseAnimeDetails = (input: unknown): AnimeDetails =>
+  animeDetailsSchema.parse(input);
