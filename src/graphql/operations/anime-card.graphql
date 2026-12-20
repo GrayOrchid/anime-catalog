@@ -1,0 +1,18 @@
+fragment AnimeCard on Media {
+  id
+  title {
+    romaji
+    english
+  }
+  coverImage {
+    large
+  }
+  episodes
+  status
+  studios {
+    nodes {
+      name
+    }
+  }
+  genres
+}

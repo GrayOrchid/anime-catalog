@@ -1,0 +1,12 @@
+query AnimeDetails($id: Int!) {
+  Media(id: $id, type: ANIME) {
+    ...AnimeCard
+    description
+    bannerImage
+    trailer {
+      id
+      site
+      thumbnail
+    }
+  }
+}

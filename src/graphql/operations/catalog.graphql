@@ -1,0 +1,25 @@
+query Catalog(
+  $page: Int!
+  $perPage: Int!
+  $search: String
+  $format: MediaFormat
+  $status: MediaStatus
+  $genre: String
+) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo {
+      hasNextPage
+      currentPage
+    }
+    media(
+      type: ANIME
+      sort: SCORE_DESC
+      search: $search
+      format: $format
+      status: $status
+      genre: $genre
+    ) {
+      ...AnimeCard
+    }
+  }
+}
