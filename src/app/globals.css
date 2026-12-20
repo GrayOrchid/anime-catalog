@@ -1,16 +1,46 @@
 :root {
   color-scheme: light;
+  --page-background: #f5f7fb;
+  --switch-background: #ffffff;
+  --switch-border: #dce2ed;
+  --switch-foreground: #49566b;
+  --switch-accent: #d97706;
   font-family: Arial, Helvetica, sans-serif;
   color: #18181b;
-  background: #fafafa;
+  background: var(--page-background);
+}
+
+.dark {
+  color-scheme: dark;
+  --page-background: #10141d;
+  --switch-background: #1b2230;
+  --switch-border: #303b4e;
+  --switch-foreground: #c4d0e3;
+  --switch-accent: #fbbf24;
+  color: #f4f4f5;
+  background: var(--page-background);
 }
 
 * { box-sizing: border-box; }
 
-body { margin: 0; }
+html,
+body { min-height: 100%; }
 
-main {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+body {
+  margin: 0;
+  background: var(--page-background);
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.theme-preview {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition-duration: .01ms;
+  }
 }
