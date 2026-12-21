@@ -1,49 +1,68 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { menuItems } from "./model/menu-items";
 import { SidebarPanel } from "./ui/sidebar-panel";
 import { SidebarTrigger } from "./ui/sidebar-trigger";
+import {
+  reducedMotionSidebarBackdropVariants,
+  reducedMotionSidebarPanelVariants,
+  sidebarBackdropVariants,
+  sidebarPanelVariants,
+} from "./sidebarAnimations";
 import "./sidebar.css";
 
 const SIDEBAR_PANEL_ID = "anime-catalog-sidebar";
 
 export function Sidebar() {
-  const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed");
-  const open = phase === "open";
-  const panelMounted = phase !== "closed";
+  const [open, setOpen] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+  const panelVariants = prefersReducedMotion ? reducedMotionSidebarPanelVariants : sidebarPanelVariants;
+  const backdropVariants = prefersReducedMotion ? reducedMotionSidebarBackdropVariants : sidebarBackdropVariants;
 
   useEffect(() => {
     // The placeholder belongs to server markup outside this sidebar's React subtree; remove it once the working trigger is mounted.
     document.getElementById("sidebar-trigger-placeholder")?.remove();
   }, []);
 
-  const closeSidebar = () => {
-    setPhase(window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "closed" : "closing");
-  };
-
   return (
     <>
       <SidebarTrigger
         expanded={open}
         controls={SIDEBAR_PANEL_ID}
-        onClick={() => phase === "open" ? closeSidebar() : setPhase("open")}
+        onClick={() => setOpen((current) => !current)}
       />
-      {panelMounted ? (
-        <SidebarPanel
-          id={SIDEBAR_PANEL_ID}
-          menuItems={menuItems}
-          closing={phase === "closing"}
-          onBackdropClick={() => {
-            if (phase === "open") closeSidebar();
-          }}
-          onExitAnimationEnd={(animationName) => {
-            if (phase === "closing" && animationName === "sidebar-slide-out") {
-              setPhase("closed");
-            }
-          }}
-        />
-      ) : null}
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.div
+            key="sidebar-backdrop"
+            className="sidebar-backdrop"
+            aria-hidden="true"
+            variants={backdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            onClick={() => setOpen(false)}
+          />
+        ) : null}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
+        {open ? (
+          <motion.aside
+            key="sidebar-panel"
+            className="sidebar-panel"
+            id={SIDEBAR_PANEL_ID}
+            aria-hidden={!open}
+            variants={panelVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+          >
+            <SidebarPanel menuItems={menuItems} />
+          </motion.aside>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }
