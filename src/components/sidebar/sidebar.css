@@ -39,6 +39,8 @@
   animation: sidebar-fade-in 220ms ease both;
 }
 
+.sidebar-backdrop--closing { animation: sidebar-fade-out 220ms ease both; }
+
 .sidebar-panel {
   position: fixed;
   z-index: 30;
@@ -54,6 +56,8 @@
   box-shadow: 12px 0 35px rgb(10 20 35 / 12%);
   animation: sidebar-slide-in 260ms cubic-bezier(.2,.8,.2,1) both;
 }
+
+.sidebar-panel--closing { animation: sidebar-slide-out 220ms cubic-bezier(.4,0,1,1) both; }
 
 .sidebar-navigation { display: grid; gap: 0.4rem; }
 
@@ -74,7 +78,9 @@
 .sidebar-theme-switch { display: flex; justify-content: flex-start; margin-block-start: auto; }
 
 @keyframes sidebar-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sidebar-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes sidebar-slide-in { from { opacity: 0; transform: translateX(-1rem); } to { opacity: 1; transform: translateX(0); } }
+@keyframes sidebar-slide-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-1rem); } }
 
 @media (min-width: 48rem) {
   .sidebar-panel { width: 18rem; }
