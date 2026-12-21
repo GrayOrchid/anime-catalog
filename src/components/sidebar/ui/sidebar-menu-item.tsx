@@ -1,12 +1,12 @@
 import Link from "next/link";
-import type { MenuItem } from "../model/types";
+import type { SidebarMenuItemProps } from "./types";
 
-export function SidebarMenuItem({ item }: { item: MenuItem }) {
-  const { Icon } = item;
+export function SidebarMenuItem({ item }: SidebarMenuItemProps) {
+  const Icon = item.icon;
   return (
     <Link className="sidebar-menu-item" href={item.href}>
       <Icon />
-      <span>{item.label}</span>
+      <span>{item.title}</span>
     </Link>
   );
 }

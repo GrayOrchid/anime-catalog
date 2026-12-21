@@ -1,8 +1,4 @@
-type SidebarTriggerProps = {
-  expanded: boolean;
-  controls: string;
-  onClick: () => void;
-};
+import type { SidebarTriggerProps } from "./types";
 
 export function SidebarTrigger({ expanded, controls, onClick }: SidebarTriggerProps) {
   return (

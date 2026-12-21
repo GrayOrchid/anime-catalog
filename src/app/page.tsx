@@ -1,11 +1,11 @@
-import { SidebarLoader } from "@/components/sidebar-loader/sidebar-loader";
-import { SidebarPlaceholder } from "@/components/sidebar-loader/sidebar-placeholder";
+import { SidebarDynamic } from "@/components/sidebar/sidebar-dynamic";
+import { SidebarPlaceholder } from "@/components/sidebar/sidebar-placeholder";
 
 export default function Home() {
   return (
     <>
       <SidebarPlaceholder />
-      <SidebarLoader />
+      <SidebarDynamic />
       <main className="theme-preview" />
     </>
   );

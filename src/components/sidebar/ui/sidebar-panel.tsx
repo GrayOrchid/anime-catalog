@@ -1,8 +1,6 @@
 import { ThemeSwitch } from "@/components/switch-theme/ui/theme-switch";
 import { SidebarMenuItem } from "./sidebar-menu-item";
-import type { MenuItem } from "../model/types";
-
-type SidebarPanelProps = { id: string; menuItems: MenuItem[] };
+import type { SidebarPanelProps } from "./types";
 
 export function SidebarPanel({ id, menuItems }: SidebarPanelProps) {
   return (
