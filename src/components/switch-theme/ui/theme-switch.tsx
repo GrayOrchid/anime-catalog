@@ -1,7 +1,7 @@
 "use client";
 
-import { MoonIcon } from "@/components/icons/theme/moon-icon";
-import { SunIcon } from "@/components/icons/theme/sun-icon";
+import { MoonIcon } from "@/components/Icons/svg/moon-icon";
+import { SunIcon } from "@/components/Icons/svg/sun-icon";
 import { useSwitchTheme } from "../lib/use-switch-theme";
 import "../theme-switcher.css";
 
