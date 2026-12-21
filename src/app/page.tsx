@@ -1,3 +1,12 @@
+import { SidebarLoader } from "@/components/sidebar-loader/sidebar-loader";
+import { SidebarPlaceholder } from "@/components/sidebar-loader/sidebar-placeholder";
+
 export default function Home() {
-  return <main className="theme-preview" />;
+  return (
+    <>
+      <SidebarPlaceholder />
+      <SidebarLoader />
+      <main className="theme-preview" />
+    </>
+  );
 }
