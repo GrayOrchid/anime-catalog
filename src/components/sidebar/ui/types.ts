@@ -6,6 +6,8 @@ export type SidebarTriggerProps = {
   onClick: () => void;
 };
 
-export type SidebarPanelProps = { id: string; menuItems: MenuItem[] };
+export type SidebarPanelProps = {
+  menuItems: MenuItem[];
+};
 
 export type SidebarMenuItemProps = { item: MenuItem };

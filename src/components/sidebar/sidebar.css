@@ -16,7 +16,6 @@
   background: var(--switch-background);
   box-shadow: 0 5px 16px rgb(22 34 55 / 9%);
   cursor: pointer;
-  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
 .sidebar-trigger span {
@@ -36,7 +35,7 @@
   z-index: 20;
   inset: 0;
   background: rgb(7 11 18 / 48%);
-  animation: sidebar-fade-in 220ms ease both;
+  cursor: pointer;
 }
 
 .sidebar-panel {
@@ -52,7 +51,6 @@
   color: var(--switch-foreground);
   background: var(--switch-background);
   box-shadow: 12px 0 35px rgb(10 20 35 / 12%);
-  animation: sidebar-slide-in 260ms cubic-bezier(.2,.8,.2,1) both;
 }
 
 .sidebar-navigation { display: grid; gap: 0.4rem; }
@@ -66,23 +64,12 @@
   border-radius: 0.8rem;
   color: inherit;
   text-decoration: none;
-  transition: color 180ms ease, background-color 180ms ease;
 }
 
 .sidebar-menu-item:hover { background: color-mix(in srgb, var(--switch-accent) 10%, transparent); }
 .sidebar-menu-item svg { width: 1.3rem; height: 1.3rem; flex: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .sidebar-theme-switch { display: flex; justify-content: flex-start; margin-block-start: auto; }
 
-@keyframes sidebar-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes sidebar-slide-in { from { opacity: 0; transform: translateX(-1rem); } to { opacity: 1; transform: translateX(0); } }
-
 @media (min-width: 48rem) {
   .sidebar-panel { width: 18rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sidebar-trigger,
-  .sidebar-menu-item,
-  .sidebar-backdrop,
-  .sidebar-panel { transition-duration: .01ms; animation-duration: .01ms; }
 }
