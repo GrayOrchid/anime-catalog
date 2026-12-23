@@ -1,5 +1,6 @@
 import { AnimeCard } from "@/components/anime-card/anime-card";
 import type { Anime } from "@/lib/anime/model";
+import "./card-preview.css";
 
 type PreviewAnime = { anime: Anime; format: string };
 
@@ -37,10 +38,7 @@ export default function AnimeCardPreviewPage() {
       <p style={{ margin: "0 0 1.5rem", color: "#687386" }}>
         20 sample cards · posters served from MyAnimeList CDN
       </p>
-      <section
-        aria-label="Sample anime cards"
-        style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 17rem), 1fr))", gap: "1.25rem" }}
-      >
+      <section className="card-preview-grid" aria-label="Sample anime cards">
         {mockAnimePreview.map((item) => (
           <AnimeCard key={item.anime.id} anime={item.anime} format={item.format} />
         ))}
