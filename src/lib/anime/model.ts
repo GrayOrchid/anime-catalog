@@ -83,6 +83,15 @@ export const animeDetailsSchema = animeDetailsDtoSchema.transform((dto) => ({
 }));
 
 export type AnimeStatus = z.output<typeof animeStatusSchema>;
+
+export const animeStatusLabels: Record<AnimeStatus, string> = {
+  FINISHED: "Finished",
+  RELEASING: "Releasing",
+  NOT_YET_RELEASED: "Not yet released",
+  CANCELLED: "Cancelled",
+  HIATUS: "On hiatus",
+  UNKNOWN: "Unknown status",
+};
 export type Anime = z.output<typeof animeCardSchema>;
 export type AnimeDetails = z.output<typeof animeDetailsSchema>;
 

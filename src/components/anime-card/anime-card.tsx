@@ -1,19 +1,11 @@
 import Link from "next/link";
-import type { AnimeStatus } from "@/lib/anime/model";
+import { animeStatusLabels, type Anime } from "@/lib/anime/model";
+import { TextBadge } from "@/shared/ui/text-badge/TextBadge";
+import type { AnimeCardProps } from "./model";
 import { AnimeCardDetails } from "./components/anime-card-details";
 import { AnimeCardGenres } from "./components/anime-card-genres";
 import { AnimeCardImage } from "./components/anime-card-image";
-import type { AnimeCardProps } from "./types";
 import "./anime-card.css";
-
-const statusLabels: Record<AnimeStatus, string> = {
-  FINISHED: "Завершён",
-  RELEASING: "Выходит",
-  NOT_YET_RELEASED: "Ещё не вышел",
-  CANCELLED: "Отменён",
-  HIATUS: "Приостановлен",
-  UNKNOWN: "Статус неизвестен",
-};
 
 export function AnimeCard({ anime, format }: AnimeCardProps) {
   return (
@@ -29,8 +21,8 @@ export function AnimeCard({ anime, format }: AnimeCardProps) {
 
         <div className="anime-card__content">
           <div className="anime-card__top">
-            <span className="anime-card__status">{statusLabels[anime.status]}</span>
-            {format ? <span className="anime-card__format">{format}</span> : null}
+            <TextBadge text={animeStatusLabels[anime.status]} size="medium" opacity={0.78} className="anime-card__status" />
+            {format ? <TextBadge text={format} size="medium" opacity={0.78} className="anime-card__format" /> : null}
           </div>
 
           <div className="anime-card__footer">
