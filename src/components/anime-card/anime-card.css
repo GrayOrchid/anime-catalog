@@ -3,7 +3,7 @@
   min-width: 0;
   overflow: hidden;
   aspect-ratio: 7 / 12;
-  min-height: 600px;
+  min-height: 0;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 1.4rem;
   color: #fff;
@@ -45,7 +45,7 @@
     rgba(5, 8, 15, 0.34) 0%,
     rgba(5, 8, 15, 0.08) 36%,
     rgba(4, 7, 13, 0.48) 62%,
-    rgba(3, 5, 10, 0.97) 100%
+    rgba(3, 5, 10, 0.78) 100%
   );
   content: "";
 }
