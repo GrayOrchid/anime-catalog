@@ -7,13 +7,13 @@ export function AnimeCardDetails({ episodes, studio }: AnimeCardDetailsProps) {
     <dl className="anime-card__details">
       {episodes !== null ? (
         <div className="anime-card__detail">
-          <dt>Эпизоды</dt>
-          <dd>{episodes} эп.</dd>
+          <dt>Episodes</dt>
+          <dd>{episodes} eps.</dd>
         </div>
       ) : null}
       {studio ? (
         <div className="anime-card__detail">
-          <dt>Студия</dt>
+          <dt>Studio</dt>
           <dd>{studio}</dd>
         </div>
       ) : null}
