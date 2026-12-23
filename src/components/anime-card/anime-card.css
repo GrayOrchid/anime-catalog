@@ -2,7 +2,7 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 7 / 12;\n  min-height: 600px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 1.4rem;
   color: #fff;
@@ -109,17 +109,16 @@
 }
 
 .anime-card__title {
-  display: -webkit-box;
-  overflow: hidden;
+  display: block;
   margin: 0;
   font-size: clamp(1.45rem, 2.4vw, 2.25rem);
-  font-weight: 800;
+  font-family: var(--font-montserrat), "Segoe UI", sans-serif;
+  font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 0.98;
   overflow-wrap: anywhere;
+  transform: translateY(-100px);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .anime-card__details {

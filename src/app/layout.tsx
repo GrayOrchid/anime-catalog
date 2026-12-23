@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Inter, Montserrat } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
-const manrope = Manrope({ subsets: ["latin", "cyrillic"], display: "swap", variable: "--font-manrope" });
+const inter = Inter({ subsets: ["latin", "cyrillic"], display: "swap", weight: ["400", "500", "600", "700"], variable: "--font-inter" });\nconst montserrat = Montserrat({ subsets: ["latin", "cyrillic"], display: "swap", weight: ["600", "700"], variable: "--font-montserrat" });
 
 export const metadata: Metadata = {
   title: "Anime Catalog",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" suppressHydrationWarning>
-      <body className={manrope.variable}>
+      <body className={`${inter.variable} ${montserrat.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem themes={["light", "dark"]}>
           {children}
         </ThemeProvider>
