@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { animeStatusLabels, type Anime } from "@/lib/anime/model";
+import { animeStatusLabels } from "@/lib/anime/model";
 import { TextBadge } from "@/shared/ui/text-badge/TextBadge";
 import type { AnimeCardProps } from "./model";
 import { AnimeCardDetails } from "./components/anime-card-details";
@@ -13,7 +13,7 @@ export function AnimeCard({ anime, format }: AnimeCardProps) {
       <Link
         className="anime-card__link"
         href={`/anime/${anime.id}`}
-        aria-label={`Открыть страницу аниме «${anime.title}»`}
+        aria-label={`Open anime page for ${anime.title}`}
       >
         <div className="anime-card__cover">
           <AnimeCardImage imageUrl={anime.imageUrl} title={anime.title} />
