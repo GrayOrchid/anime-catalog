@@ -30,7 +30,6 @@
 .anime-card__cover {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   background:
     radial-gradient(ellipse at 70% 20%, rgba(80, 90, 130, 0.6), transparent 50%),
     linear-gradient(145deg, #30394f, #10131d 75%);
@@ -116,7 +115,6 @@
   display: -webkit-box;
   grid-row: 1;
   height: 5.8rem;
-  overflow: hidden;
   margin: 0;
   font-size: clamp(1.3rem, 2.1vw, 2rem);
   font-family: var(--font-montserrat), "Segoe UI", sans-serif;
@@ -126,6 +124,7 @@
   overflow-wrap: anywhere;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
+  transform: translateY(-100px);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.38);
 }
 
@@ -135,7 +134,7 @@
   height: 1.5rem;
   min-width: 0;
   align-items: center;
-  overflow: hidden;
+  transform: translateY(-50px);
   flex-wrap: nowrap;
   gap: 0.35rem;
   margin: 0;
@@ -155,7 +154,6 @@
   position: absolute;
   width: 1px;
   height: 1px;
-  overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   clip-path: inset(50%);
@@ -163,7 +161,6 @@
 
 .anime-card__detail dd {
   min-width: 0;
-  overflow: hidden;
   margin: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -180,7 +177,7 @@
   height: 3.75rem;
   max-height: 3.75rem;
   align-content: flex-start;
-  overflow: hidden;
+  transform: translateY(-50px);
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0.25rem 0 0;
