@@ -92,25 +92,8 @@
 }
 
 .anime-card__status,
-.anime-card__format,
-.anime-card__genre {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(24, 27, 38, 0.64);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-}
-
-.anime-card__status,
 .anime-card__format {
   max-width: 72%;
-  overflow: hidden;
-  padding: 0.38rem 0.7rem;
-  border-radius: 999px;
-  font-size: clamp(0.7rem, 1.1vw, 0.85rem);
-  font-weight: 650;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .anime-card__format {
@@ -191,17 +174,6 @@
   list-style: none;
 }
 
-.anime-card__genre {
-  max-width: 100%;
-  overflow: hidden;
-  padding: 0.35rem 0.62rem;
-  border-radius: 999px;
-  font-size: clamp(0.65rem, 0.95vw, 0.78rem);
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 @media (max-width: 40rem) {
   .anime-card {
     border-radius: 1.1rem;
@@ -220,10 +192,6 @@
     gap: 0.3rem;
   }
 
-  .anime-card__genre {
-    padding: 0.28rem 0.48rem;
-    font-size: 0.66rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
