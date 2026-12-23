@@ -1,0 +1,32 @@
+.text-badge {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(24, 27, 38, var(--text-badge-opacity, 1));
+  color: #fff;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.text-badge--small {
+  padding: 0.28rem 0.48rem;
+  font-size: 0.66rem;
+}
+
+.text-badge--medium {
+  padding: 0.38rem 0.7rem;
+  font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+}
+
+.text-badge--large {
+  padding: 0.48rem 0.85rem;
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+}

@@ -1,3 +1,4 @@
+import { TextBadge } from "@/shared/ui/text-badge/TextBadge";
 import type { AnimeCardGenresProps } from "../types";
 
 export function AnimeCardGenres({ genres }: AnimeCardGenresProps) {
@@ -6,7 +7,9 @@ export function AnimeCardGenres({ genres }: AnimeCardGenresProps) {
   return (
     <ul className="anime-card__genres" aria-label="Жанры">
       {genres.map((genre) => (
-        <li className="anime-card__genre" key={genre}>{genre}</li>
+        <li key={genre}>
+          <TextBadge text={genre} size="small" opacity={0.72} className="anime-card__genre" />
+        </li>
       ))}
     </ul>
   );
