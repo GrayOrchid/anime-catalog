@@ -36,20 +36,6 @@
     linear-gradient(145deg, #30394f, #10131d 75%);
 }
 
-.anime-card__cover::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(5, 8, 15, 0.34) 0%,
-    rgba(5, 8, 15, 0.08) 36%,
-    rgba(4, 7, 13, 0.26) 62%,
-    rgba(3, 5, 10, 0.16) 100%
-  );
-  content: "";
-}
-
 .anime-card__image {
   display: block;
   object-fit: cover;
