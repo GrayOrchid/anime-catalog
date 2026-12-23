@@ -13,7 +13,7 @@ export function AnimeCard({ anime, format }: AnimeCardProps) {
       <Link
         className="anime-card__link"
         href={`/anime/${anime.id}`}
-        aria-label={`Открыть страницу аниме «${anime.title}»`}
+        aria-label={`Open anime page for ${anime.title}`}
       >
         <div className="anime-card__cover">
           <AnimeCardImage imageUrl={anime.imageUrl} title={anime.title} />
