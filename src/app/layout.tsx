@@ -3,7 +3,8 @@ import { Inter, Montserrat } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin", "cyrillic"], display: "swap", weight: ["400", "500", "600", "700"], variable: "--font-inter" });\nconst montserrat = Montserrat({ subsets: ["latin", "cyrillic"], display: "swap", weight: ["600", "700"], variable: "--font-montserrat" });
+const inter = Inter({ subsets: ["latin", "cyrillic"], display: "swap", weight: ["400", "500", "600", "700"], variable: "--font-inter" });
+const montserrat = Montserrat({ subsets: ["latin", "cyrillic"], display: "swap", weight: ["600", "700"], variable: "--font-montserrat" });
 
 export const metadata: Metadata = {
   title: "Anime Catalog",
