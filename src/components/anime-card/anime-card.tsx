@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { animeStatusLabels, type Anime } from "@/lib/anime/model";
 import { TextBadge } from "@/shared/ui/text-badge/TextBadge";
+import type { AnimeCardProps } from "./model";
 import { AnimeCardDetails } from "./components/anime-card-details";
 import { AnimeCardGenres } from "./components/anime-card-genres";
 import { AnimeCardImage } from "./components/anime-card-image";
-import type { AnimeCardProps } from "./types";
 import "./anime-card.css";
 
 export function AnimeCard({ anime, format }: AnimeCardProps) {
