@@ -7,20 +7,31 @@
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
+.anime-preview__error {
+  max-width: 48rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--switch-border);
+  border-radius: 0.8rem;
+  color: var(--switch-foreground);
+  background: var(--switch-background);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .anime-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
 @media (max-width: 68rem) {
-  .anime-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-@media (max-width: 52rem) {
   .anime-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 38rem) {
+@media (max-width: 48rem) {
   .anime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}
+
+@media (max-width: 24rem) {
+  .anime-grid { grid-template-columns: 1fr; }
 }

@@ -14,6 +14,10 @@ const animeStatusSchema = z.preprocess(
     .catch("UNKNOWN"),
 );
 
+const animeFormatSchema = z
+  .enum(["TV", "TV_SHORT", "MOVIE", "SPECIAL", "OVA", "ONA", "MUSIC", "MANGA", "NOVEL", "ONE_SHOT"])
+  .nullish();
+
 const animeCardDtoSchema = z.object({
   id: z.number().int().positive(),
   title: z
@@ -27,6 +31,7 @@ const animeCardDtoSchema = z.object({
       large: z.string().nullish(),
     })
     .nullish(),
+  format: animeFormatSchema,
   episodes: z.number().int().nonnegative().nullish(),
   status: animeStatusSchema,
   studios: z
@@ -56,6 +61,7 @@ function transformAnimeCard(dto: z.output<typeof animeCardDtoSchema>) {
     id: dto.id,
     title: dto.title?.romaji || dto.title?.english || "Без названия",
     imageUrl: dto.coverImage?.large || "",
+    format: dto.format ?? null,
     episodes: dto.episodes ?? null,
     status: dto.status,
     studio:
@@ -83,6 +89,7 @@ export const animeDetailsSchema = animeDetailsDtoSchema.transform((dto) => ({
 }));
 
 export type AnimeStatus = z.output<typeof animeStatusSchema>;
+export type AnimeFormat = Exclude<z.output<typeof animeFormatSchema>, null | undefined>;
 export type Anime = z.output<typeof animeCardSchema>;
 export type AnimeDetails = z.output<typeof animeDetailsSchema>;
 
