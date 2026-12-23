@@ -15,7 +15,7 @@ const statusLabels: Record<AnimeStatus, string> = {
   UNKNOWN: "Статус неизвестен",
 };
 
-export function AnimeCard({ anime }: AnimeCardProps) {
+export function AnimeCard({ anime, format }: AnimeCardProps) {
   return (
     <article className="anime-card">
       <Link
@@ -28,10 +28,16 @@ export function AnimeCard({ anime }: AnimeCardProps) {
         </div>
 
         <div className="anime-card__content">
-          <h2 className="anime-card__title">{anime.title}</h2>
-          <p className="anime-card__status">{statusLabels[anime.status]}</p>
-          <AnimeCardDetails episodes={anime.episodes} studio={anime.studio} />
-          <AnimeCardGenres genres={anime.genres} />
+          <div className="anime-card__top">
+            <span className="anime-card__status">{statusLabels[anime.status]}</span>
+            {format ? <span className="anime-card__format">{format}</span> : null}
+          </div>
+
+          <div className="anime-card__footer">
+            <h2 className="anime-card__title">{anime.title}</h2>
+            <AnimeCardDetails episodes={anime.episodes} studio={anime.studio} />
+            <AnimeCardGenres genres={anime.genres} />
+          </div>
         </div>
       </Link>
     </article>
