@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru" suppressHydrationWarning>
-      <body className={`${inter.variable} ${montserrat.variable}`}>
+      <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem themes={["light", "dark"]}>
           {children}
         </ThemeProvider>
