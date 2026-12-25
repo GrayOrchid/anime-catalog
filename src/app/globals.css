@@ -1,4 +1,63 @@
+@font-face {
+  font-family: "Inter Cyrillic Extended";
+  src: url("/fonts/inter-cyrillic-extended.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Cyrillic";
+  src: url("/fonts/inter-cyrillic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Latin Extended";
+  src: url("/fonts/inter-latin-extended.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter Latin";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Cyrillic Extended";
+  src: url("/fonts/montserrat-cyrillic-extended.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Cyrillic";
+  src: url("/fonts/montserrat-cyrillic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Latin Extended";
+  src: url("/fonts/montserrat-latin-extended.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat Latin";
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
+  --font-inter: "Inter Cyrillic Extended", "Inter Cyrillic", "Inter Latin Extended", "Inter Latin", "Segoe UI", sans-serif;
+  --font-montserrat: "Montserrat Cyrillic Extended", "Montserrat Cyrillic", "Montserrat Latin Extended", "Montserrat Latin", "Segoe UI", sans-serif;
   color-scheme: light;
   --page-background: #f5f7fb;
   --switch-background: #ffffff;
