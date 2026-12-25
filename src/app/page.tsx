@@ -184,7 +184,7 @@ export default function Home() {
         <p style={{ margin: "0 0 1.5rem", color: "#687386" }} aria-live="polite">
           {requestState}
         </p>
-        <section className="card-preview-grid" aria-label="Anime catalog">
+        <section className="anime-grid" aria-label="Anime catalog">
           {anime.map((item) => (
             <AnimeCard key={item.id} anime={item} />
           ))}
