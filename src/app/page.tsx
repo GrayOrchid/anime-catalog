@@ -177,13 +177,17 @@ export default function Home() {
     <>
       <SidebarPlaceholder />
       <SidebarDynamic />
-      <main className="theme-preview">
-        <section className="anime-preview" aria-labelledby="anime-preview-title">
-          <h1 className="anime-preview__title" id="anime-preview-title">AniList request diagnostics</h1>
-          <p aria-live="polite">{requestState}</p>
-          <div className="anime-grid">
-            {anime.map((item) => <AnimeCard anime={item} key={item.id} />)}
-          </div>
+      <main style={{ maxWidth: "88rem", margin: "0 auto", padding: "2rem clamp(1rem, 3vw, 2.5rem) 4rem" }}>
+        <h1 style={{ margin: "0 0 0.5rem", fontSize: "clamp(1.7rem, 3vw, 2.4rem)" }}>
+          Anime Catalog
+        </h1>
+        <p style={{ margin: "0 0 1.5rem", color: "#687386" }} aria-live="polite">
+          {requestState}
+        </p>
+        <section className="card-preview-grid" aria-label="Anime catalog">
+          {anime.map((item) => (
+            <AnimeCard key={item.id} anime={item} />
+          ))}
         </section>
       </main>
     </>
