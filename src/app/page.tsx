@@ -150,22 +150,22 @@ function requestCatalog(): Promise<Anime[]> {
 
 export default function Home() {
   const [anime, setAnime] = useState<Anime[]>([]);
-  const [requestState, setRequestState] = useState("Requesting AniList catalog…");
+  const [requestState, setRequestState] = useState("Загружаем каталог AniList…");
 
   useEffect(() => {
     let active = true;
-    setRequestState("Requesting AniList catalog…");
+    setRequestState("Загружаем каталог AniList…");
 
     requestCatalog()
       .then((records) => {
         if (!active) return;
         setAnime(records);
-        setRequestState(`Received ${records.length} anime from AniList. Full diagnostics are in the browser console.`);
+        setRequestState(`В каталоге ${records.length} тайтлов с AniList.`);
       })
       .catch((error: unknown) => {
         if (!active) return;
         const message = error instanceof Error ? error.message : String(error);
-        setRequestState(`AniList request failed: ${message}. See the browser console for details.`);
+        setRequestState(`Не удалось загрузить каталог: ${message}`);
       });
 
     return () => {
@@ -177,11 +177,11 @@ export default function Home() {
     <>
       <SidebarPlaceholder />
       <SidebarDynamic />
-      <main className="theme-preview">
-        <section className="anime-preview" aria-labelledby="anime-preview-title">
-          <h1 className="anime-preview__title" id="anime-preview-title">AniList request diagnostics</h1>
-          <p aria-live="polite">{requestState}</p>
-          <div className="anime-grid">
+      <main className="catalog-page">
+        <section className="catalog-page__content" aria-labelledby="catalog-page-title">
+          <h1 className="catalog-page__title" id="catalog-page-title">Каталог аниме</h1>
+          <p className="catalog-page__status" aria-live="polite">{requestState}</p>
+          <div className="anime-grid" aria-label="Список аниме">
             {anime.map((item) => <AnimeCard anime={item} key={item.id} />)}
           </div>
         </section>

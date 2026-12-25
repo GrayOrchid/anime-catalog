@@ -1,7 +1,24 @@
+.catalog-page {
+  width: 100%;
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
+}
+
+.catalog-page__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.catalog-page__status {
+  margin: 0 0 1.5rem;
+  color: #687386;
+}
+
 .anime-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 @media (max-width: 38rem) {
