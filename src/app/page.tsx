@@ -69,6 +69,10 @@ function requestCatalog(): Promise<Anime[]> {
       const rawBody = await response.text();
       console.debug("Raw response body", rawBody);
 
+      if (!response.ok) {
+        throw new Error(`AniList HTTP error ${response.status} ${response.statusText}`);
+      }
+
       let payload: CatalogResponse;
       try {
         payload = JSON.parse(rawBody) as CatalogResponse;
@@ -78,9 +82,6 @@ function requestCatalog(): Promise<Anime[]> {
       }
       console.debug("Parsed response object", payload);
 
-      if (!response.ok) {
-        throw new Error(`AniList HTTP error ${response.status} ${response.statusText}`);
-      }
       if (payload.errors?.length) {
         console.error("GraphQL errors", payload.errors);
         throw new Error(payload.errors.map((item) => item.message ?? "Unknown GraphQL error").join("; "));
@@ -103,6 +104,8 @@ function requestCatalog(): Promise<Anime[]> {
       console.debug("All normalized anime records", normalized);
       return normalized;
     } catch (error) {
+      // Allow a later call to retry instead of retaining a rejected Promise forever.
+      catalogRequest = undefined;
       console.error("Request failed", {
         name: error instanceof Error ? error.name : "UnknownError",
         message: error instanceof Error ? error.message : String(error),
