@@ -1,16 +1,15 @@
 import type { CodegenConfig } from "@graphql-codegen/cli";
 
 const config: CodegenConfig = {
-  schema: "https://graphql.anilist.co",
-  documents: ["src/graphql/**/*.graphql"],
+  // Keep code generation reproducible when AniList is unreachable from the
+  // development environment. This SDL contains the API surface used here.
+  schema: "schema/anilist.graphql",
+  documents: ["src/graphql/operations/**/*.graphql"],
   generates: {
-    "src/generated/graphql.ts": {
-      plugins: ["typescript", "typescript-operations"],
-      config: { enumsAsTypes: true, avoidOptionals: false },
-    },
     "src/generated/": {
       preset: "client",
       presetConfig: { fragmentMasking: false },
+      config: { enumsAsTypes: true, avoidOptionals: false },
     },
   },
 };

@@ -1,48 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { print } from "graphql";
 import { AnimeCard } from "@/components/anime-card/anime-card";
+import { CatalogDocument, type CatalogQuery } from "@/generated/graphql";
 import { SidebarDynamic } from "@/components/sidebar/sidebar-dynamic";
 import { SidebarPlaceholder } from "@/components/sidebar-placeholder/sidebar-placeholder";
 import { parseAnimeCard, type Anime } from "@/lib/anime/model";
 import "./page.css";
 
 const ANILIST_ENDPOINT = "https://graphql.anilist.co";
-const CATALOG_QUERY = `query Catalog($page: Int!, $perPage: Int!) {
-  Page(page: $page, perPage: $perPage) {
-    pageInfo {
-      hasNextPage
-      currentPage
-    }
-    media(type: ANIME, sort: SCORE_DESC) {
-      id
-      title {
-        romaji
-        english
-      }
-      coverImage {
-        large
-      }
-      episodes
-      status
-      studios {
-        nodes {
-          name
-        }
-      }
-      genres
-    }
-  }
-}`;
+const CATALOG_QUERY = print(CatalogDocument);
 const CATALOG_VARIABLES = { page: 1, perPage: 20 };
 
 type CatalogResponse = {
-  data?: {
-    Page?: {
-      pageInfo?: { hasNextPage: boolean; currentPage: number };
-      media?: unknown[];
-    };
-  };
+  data?: CatalogQuery | null;
   errors?: Array<{ message?: string; [key: string]: unknown }>;
 };
 
@@ -123,7 +95,9 @@ function requestCatalog(): Promise<Anime[]> {
         pageInfo: payload.data?.Page?.pageInfo,
       });
 
-      const normalized = media.map(parseAnimeCard);
+      const normalized = media
+        .filter((item): item is NonNullable<typeof item> => item !== null)
+        .map(parseAnimeCard);
       console.info("Zod parsing and mapping succeeded", { count: normalized.length });
       console.table(normalized.map(({ id, title, status }) => ({ id, title, status })));
       console.debug("All normalized anime records", normalized);
