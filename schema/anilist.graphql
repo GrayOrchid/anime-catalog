@@ -1,0 +1,91 @@
+schema {
+  query: Query
+}
+
+type Query {
+  Page(page: Int, perPage: Int): Page
+  Media(id: Int, type: MediaType): Media
+}
+
+type Page {
+  pageInfo: PageInfo
+  media(
+    type: MediaType
+    sort: [MediaSort]
+    search: String
+    format: MediaFormat
+    status: MediaStatus
+    genre: String
+  ): [Media]
+}
+
+type PageInfo {
+  hasNextPage: Boolean
+  currentPage: Int
+}
+
+type Media {
+  id: Int
+  title: MediaTitle
+  coverImage: MediaCoverImage
+  episodes: Int
+  status: MediaStatus
+  studios: StudioConnection
+  genres: [String]
+  description: String
+  bannerImage: String
+  trailer: MediaTrailer
+}
+
+type MediaTitle {
+  romaji: String
+  english: String
+}
+
+type MediaCoverImage {
+  large: String
+}
+
+type StudioConnection {
+  nodes: [Studio]
+}
+
+type Studio {
+  name: String
+}
+
+type MediaTrailer {
+  id: String
+  site: String
+  thumbnail: String
+}
+
+enum MediaType {
+  ANIME
+  MANGA
+}
+
+enum MediaSort {
+  SCORE_DESC
+}
+
+enum MediaFormat {
+  TV
+  TV_SHORT
+  MOVIE
+  SPECIAL
+  OVA
+  ONA
+  MUSIC
+  MANGA
+  NOVEL
+  ONE_SHOT
+}
+
+enum MediaStatus {
+  FINISHED
+  RELEASING
+  NOT_YET_RELEASED
+  CANCELLED
+  HIATUS
+}
